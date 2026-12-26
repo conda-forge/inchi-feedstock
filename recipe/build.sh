@@ -1,5 +1,9 @@
 #!/bin/bash
+set -euxo pipefail
 
-set -ex
-
-scons install -j $CPU_COUNT PREFIX=$PREFIX
+cmake ${CMAKE_ARGS} -S . -B build -G Ninja \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_INSTALL_LIBDIR=lib \
+    -DBUILD_TESTING=OFF
+cmake --build build --parallel "${CPU_COUNT}"
+cmake --install build
