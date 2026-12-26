@@ -42,10 +42,13 @@ tests:
       recipe:
         - ethanol.mol
     script:
-      - inchi-1 ethanol.mol ethanol.txt
-      - if: unix
-        then: grep -F 'InChI=1S/C2H6O/c1-2-3/h3H,2H2,1H3' ethanol.txt
-        else: findstr /C:"InChI=1S/C2H6O/c1-2-3/h3H,2H2,1H3" ethanol.txt
+      interpreter: brush
+      content:
+        - inchi-1 ethanol.mol ethanol.txt
+        - '[[ $(<ethanol.txt) == *"InChI=1S/C2H6O/c1-2-3/h3H,2H2,1H3"* ]]'
+    requirements:
+      run:
+        - brush
 
 about:
   homepage: https://www.inchi-trust.org/
